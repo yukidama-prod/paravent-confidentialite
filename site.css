@@ -215,7 +215,8 @@ h1 {
   font-weight: 700;
   text-decoration: none;
 }
-.btn:hover { background: var(--white); }
+/* Survol : le fond s'éclaircit, le texte reste foncé (la règle générale des liens le passerait en blanc). */
+.btn:hover { background: var(--white); color: var(--navy); }
 
 /* Fin de l'accueil : redit où installer, juste avant le pied de page. */
 .fin { margin-top: 2.5rem; max-width: 46rem; }
