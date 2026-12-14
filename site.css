@@ -1,0 +1,618 @@
+/*
+ * Page d'accueil de Paravent (accueil.html en français, home.html en anglais).
+ * Mêmes couleurs que l'appli (Palette.kt, colors.xml) :
+ *   noir = fond, bleu foncé = cartes, bleu clair = action et liens,
+ *   sakura = ce qui est Pro, et le petit trait sous les titres (comme sur les images de Google Play).
+ * Aucune police, image ou script venant d'ailleurs : la page ne contacte aucun autre site.
+ */
+
+:root {
+  --black: #0a0a0f;
+  --navy: #0d1b3d;
+  --navy-line: #22345e;
+  --veil-navy: #2a4280;
+  --sky: #4fc3f7;
+  --sakura: #ff8fb1;
+  --white: #ffffff;
+  --dim: #aab4c8;
+  --light: #e8f7ff;
+  /* Ciel de nuit du bas de page : grand sur ordinateur, à la taille du téléphone en dessous. */
+  --ciel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 600'%3E%3Cg fill='%23e8f7ff'%3E%3Ccircle cx='180' cy='200' r='1.8' opacity='0.5'/%3E%3Ccircle cx='205' cy='350' r='1.5' opacity='0.45'/%3E%3Ccircle cx='240' cy='530' r='2' opacity='0.5'/%3E%3Ccircle cx='1360' cy='180' r='1.8' opacity='0.5'/%3E%3Ccircle cx='1420' cy='300' r='1.5' opacity='0.45'/%3E%3Ccircle cx='1370' cy='530' r='2' opacity='0.5'/%3E%3Ccircle cx='1430' cy='60' r='1.6' opacity='0.45'/%3E%3Ccircle cx='70' cy='120' r='2.2' opacity='0.55'/%3E%3Ccircle cx='150' cy='260' r='1.6' opacity='0.45'/%3E%3Ccircle cx='230' cy='90' r='1.9' opacity='0.5'/%3E%3Ccircle cx='110' cy='400' r='2' opacity='0.5'/%3E%3Ccircle cx='60' cy='520' r='1.8' opacity='0.45'/%3E%3Ccircle cx='1450' cy='240' r='1.6' opacity='0.45'/%3E%3Ccircle cx='1530' cy='90' r='2.2' opacity='0.55'/%3E%3Ccircle cx='1390' cy='380' r='1.8' opacity='0.5'/%3E%3Ccircle cx='1500' cy='470' r='2' opacity='0.5'/%3E%3Ccircle cx='1560' cy='350' r='1.7' opacity='0.45'/%3E%3C/g%3E%3C/svg%3E");
+  --ciel-taille: 1600px 600px;
+  /* Fin croissant de lune, posé sur le pied de page : il suit le pied de page, jamais le texte. */
+  --lune: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1172 452 34 34'%3E%3Cpath fill='%23e8f7ff' opacity='0.4' d='M1188.7 457.1A13 13 0 1 0 1202.4 473.9A11.05 11.05 0 0 1 1188.7 457.1Z'/%3E%3C/svg%3E");
+  --radius: 16px;
+  /* Pétales de sakura, la fleur de l'icône : deux près du titre, un sur la carte Pro. */
+  --petales: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 40'%3E%3Cpath fill='%23ff8fb1' transform='translate(2 2) rotate(-24 12 12)' d='M12 22C5 17 4 9 8 3l4 3 4-3c4 6 3 14-4 19z'/%3E%3Cpath fill='%23ff8fb1' opacity='.75' transform='translate(28 20) scale(.6) rotate(38 12 12)' d='M12 22C5 17 4 9 8 3l4 3 4-3c4 6 3 14-4 19z'/%3E%3C/svg%3E");
+  --petale: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff8fb1' transform='rotate(30 12 12)' d='M12 22C5 17 4 9 8 3l4 3 4-3c4 6 3 14-4 19z'/%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  background: var(--black);
+}
+
+body {
+  /* Au moins la hauteur de l'écran : le fond (aube et ciel de nuit) va toujours jusqu'en bas.
+     Repère du ciel de l'accueil, posé derrière le texte (voir .nuit). */
+  position: relative;
+  z-index: 0;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--dim);
+  /* La page raconte une journée : l'aube en haut (lueur sakura à gauche, bleu ciel à droite, sur
+     le dégradé bleu nuit vers le noir des images de la fiche Google Play), et la nuit en bas :
+     une lueur bleu nuit et quelques étoiles très pâles sur les côtés (le croissant de lune est
+     sur le pied de page). Rien ne bouge, rien ne gêne la lecture. */
+  background:
+    radial-gradient(44rem 28rem at 8% -6rem, rgba(255, 143, 177, 0.16), transparent 70%),
+    radial-gradient(48rem 30rem at 95% -6rem, rgba(79, 195, 247, 0.13), transparent 70%),
+    var(--ciel-fond, var(--ciel)),
+    radial-gradient(70rem 30rem at 50% 100%, rgba(42, 66, 128, 0.28), transparent 70%),
+    linear-gradient(180deg, var(--navy) 0, var(--black) 44rem);
+  background-repeat: no-repeat;
+  background-position: 0 0, 0 0, center bottom, 0 0, 0 0;
+  background-size: auto, auto, var(--ciel-taille), auto, auto;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--sky); text-underline-offset: 0.18em; }
+a:hover { color: var(--white); }
+
+:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+strong { color: var(--white); font-weight: 600; }
+
+/* Marges des côtés seulement : chaque bloc garde ses propres marges du haut et du bas. */
+.wrap { max-width: 68rem; margin: 0 auto; padding-left: 1.25rem; padding-right: 1.25rem; }
+
+/* Lien caché, visible au clavier : aller directement au contenu. */
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.75rem 1rem;
+  background: var(--sky);
+  color: var(--black);
+  font-weight: 600;
+  border-radius: 8px;
+  z-index: 2;
+}
+.skip:focus { top: 1rem; }
+
+/* ---------- En-tête ---------- */
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.5rem;
+}
+
+.brand {
+  display: inline-flex;
+  flex-shrink: 0; /* Le nom n'est jamais écrasé par les boutons de langue. */
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-decoration: none;
+}
+.brand img { width: 36px; height: 36px; }
+
+.lang {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 1rem;
+  /* Contour bleu clair à 70 % : au moins 3:1 même sous les lueurs du haut, comme un vrai bouton. */
+  border: 1px solid rgba(79, 195, 247, 0.7);
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* ---------- Haut de page ---------- */
+
+/* Sur téléphone : le texte, puis la démo (le produit se voit dès le premier écran), puis l'état et
+   le sommaire. Sur ordinateur : texte et état à gauche, démo à droite. */
+.hero {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+  padding-top: 3rem;
+  padding-bottom: 4rem;
+}
+
+h1, h2, h3 { color: var(--white); line-height: 1.2; text-wrap: balance; }
+/* Coupures de lignes soignées : titres équilibrés, pas de mot seul sur la dernière ligne. */
+p, li, figcaption { text-wrap: pretty; }
+
+/* Deux pétales posés juste après le titre, immobiles : une touche, pas une décoration qui bouge. */
+.hero h1 { position: relative; width: fit-content; }
+.hero h1::before {
+  content: "";
+  position: absolute;
+  left: 100%;
+  top: -0.3rem;
+  width: 3rem;
+  height: 2.5rem;
+  margin-left: 0.6rem;
+  background: var(--petales) center / contain no-repeat;
+  opacity: 0.85;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 7vw, 3.75rem);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+/* Trait sakura sous les titres, repris des images de Google Play. */
+.bar::after {
+  content: "";
+  display: block;
+  width: 3.25rem;
+  height: 4px;
+  margin-top: 0.9rem;
+  border-radius: 2px;
+  background: var(--sakura);
+}
+
+.tagline {
+  color: var(--sky);
+  font-size: clamp(1.35rem, 3.6vw, 1.85rem);
+  line-height: 1.3;
+  margin: 1.25rem 0 0;
+}
+
+/* Les faits clés dès le premier écran : une coche et un mot, sans cadre (ce ne sont pas des boutons). */
+.faits { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.faits li { color: var(--white); font-weight: 600; }
+.faits li::before { content: "✓"; content: "✓" / ""; color: var(--sky); margin-right: 0.4rem; }
+
+.intro { font-size: 1.15rem; max-width: 34rem; margin: 1.25rem 0 0; }
+
+/* Où trouver l'appli : une phrase et le bouton Google Play. */
+.status {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  max-width: 34rem;
+  margin: 0;
+  padding: 1rem 1.1rem;
+  background: var(--navy);
+  border: 1px solid var(--navy-line);
+  border-radius: var(--radius);
+}
+.status p { margin: 0; }
+
+/* Bouton Google Play : le seul bouton plein du site, pour qu'on le trouve tout de suite. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin-top: 0.85rem;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  background: var(--sky);
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: none;
+}
+.btn:hover { background: var(--white); }
+
+/* Fin de l'accueil : redit où installer, juste avant le pied de page. */
+.fin { margin-top: 2.5rem; max-width: 46rem; }
+.fin p { margin: 0; }
+.dot {
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-top: 0.5rem;
+  border-radius: 50%;
+  background: var(--sky);
+  box-shadow: 0 0 0 4px rgba(79, 195, 247, 0.2);
+}
+
+/* ---------- Ouverture : comme le mode Bulle de l'appli. Le voile tombe, la zone claire glisse
+   du titre à la phrase, à la ligne « En bref » puis au texte, la bulle sous elle, et le voile se
+   lève (6 s, une fois).
+   Le petit script en bas de page mesure la place de chaque texte (variables --y et --h) ;
+   sans lui, ou si l'on a demandé moins de mouvements, il n'y a pas d'ouverture. ---------- */
+
+/* La zone : toute la largeur de l'écran ; une ombre immense fait le voile autour.
+   Opacité 80 % : celle du mode Bulle, le mode par défaut de l'appli. L'ombre s'étend sur
+   30 000 px : elle couvre toute la page, même si l'on descend en bas pendant l'ouverture. */
+.zone {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin-top: -0.5rem;
+  pointer-events: none;
+  box-shadow: 0 0 6px 30000px rgba(0, 0, 0, 0.8);
+}
+.zone.on { display: block; animation: opening 6s ease-in-out 1 forwards; }
+
+/* Chaque texte est un peu débordé (1 rem de plus en hauteur), comme une ligne qu'on lit.
+   Sur 6 s : apparition 0,6 s ; arrêts de 0,4 s (titre), 0,5 s (phrase, « En bref ») et 0,9 s sur
+   l'intro, la plus longue ; entre deux, la zone glisse 0,7 s ; puis le voile se lève en 1 s.
+   Si le navigateur garde un ancien script (3 mesures), la zone reste sur la 3e : jamais un voile plein. */
+@keyframes opening {
+  0% { opacity: 0; transform: translateY(var(--y1)); height: calc(var(--h1) + 1rem); }
+  10%, 16.67% { opacity: 1; transform: translateY(var(--y1)); height: calc(var(--h1) + 1rem); }
+  28.33%, 36.67% { opacity: 1; transform: translateY(var(--y2)); height: calc(var(--h2) + 1rem); }
+  48.33%, 56.67% { opacity: 1; transform: translateY(var(--y3)); height: calc(var(--h3) + 1rem); }
+  68.33%, 83.33% { opacity: 1; transform: translateY(var(--y4, var(--y3))); height: calc(var(--h4, var(--h3)) + 1rem); }
+  100% { opacity: 0; transform: translateY(var(--y4, var(--y3))); height: calc(var(--h4, var(--h3)) + 1rem); }
+}
+
+/* ---------- Démonstration : un voile qui descend sur une page fictive ---------- */
+
+.phone {
+  width: min(19rem, 100%);
+  margin: 0 auto;
+  padding: 0.6rem;
+  background: var(--black);
+  border: 3px solid var(--veil-navy);
+  border-radius: 2.4rem;
+  /* Ombre, et une lueur sakura très douce : la touche japonaise de l'icône. */
+  box-shadow: 0 2rem 4rem rgba(0, 0, 0, 0.55), 0 0 5rem rgba(255, 143, 177, 0.16);
+}
+
+.screen {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 9 / 16;
+  padding: 1.6rem 1.2rem;
+  border-radius: 1.85rem;
+  background: #ffffff;
+  color: #3c4043;
+  font-size: 0.9rem;
+  line-height: 1.6rem;
+}
+/* Toutes les lignes tombent sur une grille de 1,6rem : la zone claire s'y aligne toujours. */
+.screen b { display: block; color: #202124; font-size: 1.05rem; margin-bottom: 1.6rem; }
+.screen p { margin: 0 0 1.6rem; }
+
+/* La zone claire : une ombre immense fait le voile tout autour, comme dans l'appli.
+   Opacité 80 % : celle du mode Bulle, la plus forte qu'Android permet dans ce mode. */
+.band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3.6rem;
+  box-shadow: 0 0 6px 100vmax rgba(0, 0, 0, 0.8);
+  transform: translateY(4.6rem);
+}
+/* Un seul passage de 5 s, puis immobile (un mouvement qui dure distrait) : le script ajoute « lire »
+   après l'ouverture, quand la démo est à l'écran. Sans script ou en mouvement réduit, la bande reste
+   immobile. */
+.lire .band { animation: read 5s ease-in-out 1; }
+
+/* La bulle de l'appli, sous la zone claire et à droite, comme en mode Bulle : elle suit la zone. */
+.bubble {
+  position: absolute;
+  right: 0.9rem;
+  top: 100%;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin-top: -0.9rem;
+  border: 2px solid var(--sky);
+  border-radius: 50%;
+  background: var(--black) url("icone.svg") center / 78% no-repeat;
+}
+
+@keyframes read {
+  0%, 15% { transform: translateY(4.6rem); }
+  30%, 45% { transform: translateY(11rem); }
+  60%, 75% { transform: translateY(17.4rem); }
+  100% { transform: translateY(4.6rem); }
+}
+
+/* ---------- Sections ---------- */
+
+/* Mini-sommaire sous le haut de page : on saute là où on veut, sans tout faire défiler. */
+.sommaire { display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; margin-top: 1.5rem; max-width: 34rem; }
+.sommaire a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 1rem;
+  border: 1px solid rgba(79, 195, 247, 0.7);
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+}
+/* Survol : le contour des boutons arrondis s'allume (sommaire et langues), comme partout. */
+.sommaire a:hover, .lang:hover { border-color: var(--sky); }
+
+section { padding-top: 4.5rem; scroll-margin-top: 1rem; }
+
+h2 { font-size: clamp(1.7rem, 4.5vw, 2.3rem); margin: 0; letter-spacing: -0.01em; }
+h3 { font-size: 1.2rem; margin: 0 0 0.5rem; }
+
+.lede { max-width: 42rem; margin: 1.25rem 0 0; font-size: 1.1rem; }
+
+.grid { display: grid; gap: 1.25rem; margin-top: 2.25rem; }
+
+.card {
+  background: var(--navy);
+  border: 1px solid var(--navy-line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+.card p { margin: 0; }
+.card p + p { margin-top: 0.75rem; }
+
+.icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 1rem;
+  padding: 0.6rem;
+  border-radius: 12px;
+  background: rgba(79, 195, 247, 0.12);
+  color: var(--sky);
+}
+.icon svg { width: 100%; height: 100%; display: block; }
+
+/* Scènes de la vie : illustrations vectorielles plates, des personnes différentes dans chaque scène.
+   La seule vraie lumière est l'écran du téléphone ; le rose désigne l'autre.
+   Fond de la carte : le bleu nuit du bas des images, la légende prolonge la scène sans coupure. */
+.scene { margin: 0; text-align: center; padding: 0 0 1.5rem; overflow: hidden; background: #122550; }
+.scene figcaption { padding: 0 1.5rem; }
+.scene img { width: 100%; margin: 0 0 1rem; }
+
+.tag {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  padding: 0.15rem 0.6rem;
+  /* Fond léger et coins peu arrondis : une étiquette, pas un bouton (on ne peut pas la toucher). */
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--sky);
+  background: rgba(79, 195, 247, 0.14);
+}
+
+/* Les deux modes, puis les deux formes : capture et texte. */
+.mode { display: grid; gap: 1.5rem; align-items: center; }
+.formes { margin-top: 1.25rem; }
+.mode img { width: 100%; max-width: 13rem; margin: 0 auto; border-radius: 12px; }
+
+/* Ta vie privée : la section la plus importante, mise en avant. */
+.privacy {
+  margin-top: 2.25rem;
+  padding: 2rem 1.5rem;
+  border-radius: 24px;
+  background:
+    radial-gradient(60rem 20rem at 50% 0, rgba(79, 195, 247, 0.1), transparent 70%),
+    var(--navy);
+  border: 1px solid var(--navy-line);
+}
+.privacy .grid { margin-top: 0; }
+.privacy .card { background: rgba(10, 10, 15, 0.45); }
+
+/* Un vrai petit paravent japonais en haut du bloc : quatre panneaux encadrés, pliés en zigzag,
+   l'un dans la lumière, l'autre dans l'ombre comme l'icône, une branche de cerisier peinte
+   d'un panneau à l'autre, des petits pieds au sol. */
+.byobu svg { display: block; width: min(18rem, 85%); height: auto; margin: 0 auto 1.75rem; }
+.byobu .bl { fill: var(--light); }
+.byobu .bd { fill: var(--veil-navy); }
+.byobu .bk { fill: none; stroke: var(--dim); stroke-width: 1.6; stroke-linejoin: round; }
+.byobu .bb, .byobu .bb2, .byobu .bb3 { fill: none; stroke: var(--black); stroke-linecap: round; opacity: 0.6; }
+.byobu .bb { stroke-width: 2.2; }
+.byobu .bb2 { stroke-width: 1.6; }
+.byobu .bb3 { stroke-width: 1.1; }
+.byobu .bf { fill: var(--sakura); }
+.byobu .bc { fill: var(--white); }
+.byobu .bp { fill: var(--dim); }
+.byobu .bs { fill: rgba(0, 0, 0, 0.35); }
+
+/* Gratuit / Encore plus : cartes de même hauteur, la note en bas des deux (pas de grand vide sous
+   la liste la plus courte). */
+.plans { align-items: stretch; }
+.plans .card { display: flex; flex-direction: column; }
+.plans .tag { align-self: flex-start; }
+/* En colonne flexible, les marges ne se fondent plus : la marge du titre et celle du premier point
+   suffisent (environ 0,85 rem, comme avant). */
+.plans ul { margin: 0; padding-left: 1.2rem; }
+.plans li { margin: 0.35rem 0; }
+.plans li::marker { color: var(--sky); }
+.pro { position: relative; border-color: rgba(255, 143, 177, 0.45); }
+/* Un pétale posé sur le coin de la carte Pro. */
+.pro::after {
+  content: "";
+  position: absolute;
+  top: -0.8rem;
+  right: 1.25rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  background: var(--petale) center / contain no-repeat;
+  opacity: 0.9;
+}
+.pro .tag { color: var(--sakura); background: rgba(255, 143, 177, 0.14); }
+.pro li::marker { color: var(--sakura); }
+.plans .note { margin-top: auto; padding-top: 0.65rem; font-size: 0.95rem; } /* + 0,35 du dernier point = 1 rem */
+
+/* À savoir : les limites, dites franchement. Limites et questions : environ 75 caractères par ligne,
+   le « + » reste près de sa question. */
+.limits, .faq { max-width: 46rem; }
+.limits { list-style: none; margin: 2.25rem 0 0; padding: 0; display: grid; gap: 1rem; }
+.limits li {
+  padding: 1.1rem 1.25rem;
+  border-left: 3px solid var(--sky);
+  background: var(--navy);
+  border-radius: 0 12px 12px 0;
+}
+
+/* Accueil : le ciel de nuit commence au titre des questions au lieu du bas de la page.
+   Ouvrir une question allonge la page plus bas : les étoiles restent immobiles. */
+.ciel-local { --ciel-fond: none; }
+.nuit::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  height: 600px;
+  background: var(--ciel) center top / var(--ciel-taille) no-repeat;
+  pointer-events: none;
+}
+
+/* Questions : ouvertes et fermées par le navigateur lui-même, sans script. */
+.faq { margin-top: 2.25rem; border-top: 1px solid var(--navy-line); }
+.faq details { border-bottom: 1px solid var(--navy-line); }
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 56px;
+  padding: 0.75rem 0;
+  color: var(--white);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.faq summary:hover { color: var(--sky); } /* La question réagit au survol, comme un lien. */
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+";
+  /* Signe visible, mais muet pour les lecteurs d'écran. */
+  content: "+" / "";
+  flex: none;
+  color: var(--sky);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1;
+}
+.faq details[open] summary::after { content: "−"; content: "−" / ""; }
+.faq details p { margin: 0 0 1.25rem; max-width: 44rem; }
+
+/* ---------- Pied de page ---------- */
+
+footer {
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+  border-top: 1px solid var(--navy-line);
+  /* La lune, à droite, au-dessus des liens. */
+  background: var(--lune) right 9rem top 0.4rem / 34px no-repeat;
+  font-size: 0.95rem;
+}
+/* Espace au-dessus : footer.wrap, sinon la classe .wrap (margin: 0 auto) l'emporterait sur la balise. */
+footer.wrap { margin-top: 5rem; }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+footer nav a { display: inline-flex; align-items: center; min-height: 48px; }
+footer p { margin: 0.75rem 0 0; }
+
+/* ---------- Pages de texte : politique de confidentialité et conditions ---------- */
+
+/* Texte très espacé : « English » passe sous « Français » plutôt que de déborder. */
+.langs { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; }
+
+/* Petits écrans (jusqu'à 375 px) : boutons de langue plus étroits, pour laisser la place au nom. */
+@media (max-width: 23.5rem) {
+  .top { gap: 0.5rem; }
+  .lang { padding: 0 0.45rem; }
+}
+
+/* Environ 70 caractères par ligne : on ne perd pas sa ligne. */
+.doc { max-width: 40rem; padding-top: 1.5rem; }
+.doc section { padding-top: 0; }
+.doc h1 { font-size: clamp(1.9rem, 5.5vw, 2.6rem); margin: 0; }
+.doc h2 { font-size: 1.35rem; margin: 2.75rem 0 0.5rem; }
+.doc h3 { font-size: 1.05rem; margin: 1.75rem 0 0.35rem; }
+.doc p, .doc ul { margin: 0.75rem 0; }
+.doc ul { padding-left: 1.25rem; }
+.doc li { margin: 0.35rem 0; }
+.doc li::marker { color: var(--sky); }
+.doc hr { border: 0; border-top: 1px solid var(--navy-line); margin: 4.5rem 0; }
+
+.date { color: var(--dim); font-size: 0.95rem; margin-top: 1.1rem !important; }
+
+/* Le résumé en une phrase, mis en avant comme les cartes de l'accueil. */
+.lead {
+  margin: 1.5rem 0 0;
+  padding: 1rem 1.2rem;
+  background: var(--navy);
+  border: 1px solid var(--navy-line);
+  border-left: 3px solid var(--sky);
+  border-radius: 0 12px 12px 0;
+}
+.lead p { margin: 0; color: var(--white); }
+
+/* Sommaire : chaque ligne est une zone de toucher d'au moins 48 dp. */
+.toc {
+  margin: 2rem 0 0;
+  padding: 0.5rem 1.2rem;
+  background: var(--navy);
+  border: 1px solid var(--navy-line);
+  border-radius: var(--radius);
+}
+.toc p {
+  margin: 0.6rem 0 0.25rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.doc .toc ul { list-style: none; margin: 0; padding: 0; }
+.doc .toc li { margin: 0; border-top: 1px solid var(--navy-line); }
+.toc a { display: block; min-height: 48px; padding: 12px 0; text-decoration: none; }
+
+/* Sur téléphone : un ciel de nuit à sa taille, étoiles dans les marges ; la lune plus petite, près du bord. */
+@media (max-width: 47.99rem) {
+  :root {
+    --ciel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 420'%3E%3Cg fill='%23e8f7ff'%3E%3Ccircle cx='16' cy='40' r='1.6' opacity='0.5'/%3E%3Ccircle cx='382' cy='70' r='1.8' opacity='0.55'/%3E%3Ccircle cx='18' cy='150' r='1.4' opacity='0.45'/%3E%3Ccircle cx='380' cy='230' r='1.5' opacity='0.45'/%3E%3Ccircle cx='16' cy='290' r='1.7' opacity='0.5'/%3E%3Ccircle cx='381' cy='330' r='1.4' opacity='0.45'/%3E%3Ccircle cx='30' cy='385' r='1.3' opacity='0.4'/%3E%3Ccircle cx='372' cy='15' r='1.3' opacity='0.4'/%3E%3C/g%3E%3C/svg%3E");
+    --ciel-taille: 400px 420px;
+  }
+  footer { background-position: right 1.5rem top 0.4rem; background-size: 28px; }
+}
+
+/* Passage doux d'une page à l'autre (accueil, politique, conditions), sauf si l'on demande moins de
+   mouvements ; les navigateurs qui ne le connaissent pas changent simplement de page. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+/* ---------- Écrans plus larges ---------- */
+
+@media (min-width: 48rem) {
+  .hero { grid-template-columns: 1.15fr 0.85fr; gap: 0 3rem; padding-top: 4rem; padding-bottom: 5rem; }
+  .hero-texte { align-self: end; }
+  .hero-suite { align-self: start; padding-top: 2rem; }
+  .phone { grid-column: 2; grid-row: 1 / span 2; }
+  .three { grid-template-columns: repeat(3, 1fr); }
+  .two { grid-template-columns: repeat(2, 1fr); }
+  .privacy { padding: 2.5rem; }
+}
+
+@media (min-width: 60rem) {
+  .mode { grid-template-columns: 11rem 1fr; }
+  /* Carte des formes, pleine largeur : capture et texte centrés, sans grand vide à droite. */
+  .formes { grid-template-columns: 11rem minmax(0, 26rem); justify-content: center; }
+}
+
+/* Mouvement réduit : défilement direct (l'ouverture et la démo, elles, ne démarrent pas). */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

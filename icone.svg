@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Icône de l'appli : paravent plié, panneau du milieu éclairé, point sakura. -->
+  <rect width="24" height="24" rx="5.5" fill="#0A0A0F"/>
+  <path fill="#2A4280" d="M3.26 5.92 8.96 4.02v15.96l-5.7-1.9z"/>
+  <path fill="#E8F7FF" d="m8.96 4.02 6.08 1.9v12.16l-6.08 1.9z"/>
+  <path fill="#2A4280" d="m15.04 5.92 5.7-1.9v15.96l-5.7-1.9z"/>
+  <circle cx="12" cy="11.24" r="1.37" fill="#F06292"/>
+</svg>
