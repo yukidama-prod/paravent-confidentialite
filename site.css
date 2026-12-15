@@ -141,7 +141,7 @@ strong { color: var(--white); font-weight: 600; }
 
 h1, h2, h3 { color: var(--white); line-height: 1.2; text-wrap: balance; }
 /* Coupures de lignes soignées : titres équilibrés, pas de mot seul sur la dernière ligne. */
-p, li, figcaption { text-wrap: pretty; }
+p, li, figcaption, summary { text-wrap: pretty; }
 
 /* Titre de l'accueil : ce qu'est l'appli en petit, au-dessus du nom (lu aussi par les moteurs de recherche). */
 .hero h1 .sur {
