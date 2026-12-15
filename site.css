@@ -293,51 +293,76 @@ h1 {
   position: relative;
   overflow: hidden;
   aspect-ratio: 9 / 16;
-  padding: 1.6rem 1.2rem;
   border-radius: 1.85rem;
   background: #ffffff;
-  color: #3c4043;
-  font-size: 0.9rem;
-  line-height: 1.6rem;
+  color: #202124;
+  font-size: 0.85rem;
+  line-height: 1.3;
 }
-/* Toutes les lignes tombent sur une grille de 1,6rem : la zone claire s'y aligne toujours. */
-.screen b { display: block; color: #202124; font-size: 1.05rem; margin-bottom: 1.6rem; }
-.screen p { margin: 0 0 1.6rem; }
+/* Un écran d'appli bancaire inventée, comme les captures de la fiche. Hauteurs fixes en rem :
+   la zone claire tombe toujours pile sur le montant (8,75 rem du haut), le code et le solde. */
+.sb { display: flex; justify-content: space-between; align-items: center; height: 1.75rem; padding: 0 1.1rem; font-size: 0.72rem; font-weight: 600; }
+.sb svg { width: 2.9rem; height: 0.75rem; fill: currentColor; }
+.appbar { display: flex; align-items: center; gap: 0.6rem; height: 3rem; padding: 0 1rem; border-bottom: 1px solid #e8eaed; font-size: 1rem; font-weight: 700; }
+.appbar svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ok { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.35rem; height: 4rem; font-weight: 700; }
+.coche { position: relative; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: #1e8e3e; }
+.coche::after {
+  content: "";
+  position: absolute;
+  left: 0.62rem;
+  top: 0.36rem;
+  width: 0.42rem;
+  height: 0.78rem;
+  border: solid #ffffff;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+.montant { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 4rem; font-size: 1.7rem; font-weight: 700; line-height: 1.15; }
+.montant small { color: #5f6368; font-size: 0.72rem; font-weight: 500; }
+.lignes { margin: 0; padding: 0 1.1rem; }
+.lignes div { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; height: 3rem; border-top: 1px solid #e8eaed; }
+.lignes dt { color: #5f6368; }
+.lignes dd { margin: 0; font-weight: 600; white-space: nowrap; }
+.note { margin: 0.6rem 1.1rem 0; color: #5f6368; font-size: 0.72rem; }
+.terminer { position: absolute; left: 1.1rem; right: 1.1rem; bottom: 1.1rem; display: flex; align-items: center; justify-content: center; height: 2.6rem; border-radius: 1.3rem; background: #1e8e3e; color: #ffffff; font-weight: 600; }
 
 /* La zone claire : une ombre immense fait le voile tout autour, comme dans l'appli.
-   Opacité 80 % : celle du mode Bulle, la plus forte qu'Android permet dans ce mode. */
+   Opacité 80 % : celle du mode Bulle, la plus forte qu'Android permet dans ce mode.
+   Au repos, elle montre le montant en entier. */
 .band {
   position: absolute;
   left: 0;
   right: 0;
   top: 0;
-  height: 3.6rem;
+  height: 4rem;
   box-shadow: 0 0 6px 100vmax rgba(0, 0, 0, 0.8);
-  transform: translateY(4.6rem);
+  transform: translateY(8.75rem);
 }
 /* Un seul passage de 5 s, puis immobile (un mouvement qui dure distrait) : le script ajoute « lire »
-   après l'ouverture, quand la démo est à l'écran. Sans script ou en mouvement réduit, la bande reste
-   immobile. */
+   après l'ouverture, quand la démo est à l'écran. Sans script ou en mouvement réduit, la bande
+   reste immobile. Montant, puis code, puis solde : un renseignement entier à la fois. */
 .lire .band { animation: read 5s ease-in-out 1; }
 
-/* La bulle de l'appli, sous la zone claire et à droite, comme en mode Bulle : elle suit la zone. */
+/* La bulle de l'appli, juste sous la zone claire et centrée, comme en mode Bulle : elle suit la zone
+   et se pose entre le nom et la valeur de la ligne d'en dessous, sans rien cacher. */
 .bubble {
   position: absolute;
-  right: 0.9rem;
+  left: 50%;
   top: 100%;
   width: 2.6rem;
   height: 2.6rem;
-  margin-top: -0.9rem;
+  margin: 0.2rem 0 0 -1.3rem;
   border: 2px solid var(--sky);
   border-radius: 50%;
   background: var(--black) url("icone.svg") center / 78% no-repeat;
 }
 
 @keyframes read {
-  0%, 15% { transform: translateY(4.6rem); }
-  30%, 45% { transform: translateY(11rem); }
-  60%, 75% { transform: translateY(17.4rem); }
-  100% { transform: translateY(4.6rem); }
+  0%, 15% { transform: translateY(8.75rem); height: 4rem; }
+  30%, 45% { transform: translateY(15.75rem); height: 3rem; }
+  60%, 75% { transform: translateY(18.75rem); height: 3rem; }
+  100% { transform: translateY(8.75rem); height: 4rem; }
 }
 
 /* ---------- Sections ---------- */

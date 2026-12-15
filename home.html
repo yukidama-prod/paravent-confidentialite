@@ -28,7 +28,7 @@
 <link rel="alternate" hreflang="fr-CA" href="https://paravent.ca/">
 <link rel="alternate" hreflang="en-CA" href="https://paravent.ca/home.html">
 <link rel="alternate" hreflang="x-default" href="https://paravent.ca/home.html">
-<link rel="stylesheet" href="site.css?v=2">
+<link rel="stylesheet" href="site.css?v=3">
 <!-- Fiche lue par les moteurs de recherche (données, aucun code exécuté). -->
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Paravent","url":"https://paravent.ca/home.html","inLanguage":"en-CA"},{"@type":"MobileApplication","name":"Paravent","operatingSystem":"Android 8.0+","applicationCategory":"UtilitiesApplication","description":"Free privacy screen filter for Android: a dark veil hides your screen from prying eyes, except the part you're reading. No ads, no account, no internet.","url":"https://paravent.ca/home.html","installUrl":"https://play.google.com/store/apps/details?id=ca.paravent.app","image":"https://paravent.ca/images/partage-en.png","screenshot":"https://paravent.ca/images/en/02-bulle_bande.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}}]}</script>
 </head>
@@ -50,13 +50,15 @@
     <p class="intro">On the subway, at the café, in line: the person next to you doesn't need to read your messages. Paravent, a privacy screen for Android, lays a dark veil over your screen. Only a small area stays clear: the part you're reading.</p>
   </div>
 
-  <div class="phone" role="img" aria-label="Example: a dark veil covers a page, only two lines stay readable, just above Paravent's bubble, and the clear area moves down as you read.">
+  <div class="phone" role="img" aria-label="Example: a dark veil covers a transfer confirmation. Only the amount stays readable, just above Paravent's bubble, then the clear area moves to the code and the balance.">
     <div class="screen" aria-hidden="true">
-      <b>Transfer confirmation</b>
-      <p>Hi Alex, your transfer of $1,250.00 to the account ending in 4821 was accepted.</p>
-      <p>Confirmation code: 7Q4-K92. Keep this code until the end of the month.</p>
-      <p>Available balance after the transaction: $3,418.72. To cancel, contact your branch before 4&nbsp;p.m.</p>
-      <p>Your next statement will be available on December 1. Thank you for banking with us.</p>
+      <div class="sb"><span>9:41</span><svg viewBox="0 0 46 12"><path d="M1 11h2V8H1zm4 0h2V6H5zm4 0h2V3H9zm4 0h2V1h-2z"/><path d="M24 11.2l-2.1-2.4a3 3 0 0 1 4.2 0zM19.6 6.7a6.2 6.2 0 0 1 8.8 0l-1.3 1.4a4.4 4.4 0 0 0-6.2 0zm-2.2-2.4a9.4 9.4 0 0 1 13.2 0l-1.3 1.4a7.6 7.6 0 0 0-10.6 0z"/><rect x="34" y="2" width="10" height="8" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="35.6" y="3.6" width="6" height="4.8" rx=".8"/><rect x="44.6" y="4.6" width="1.2" height="2.8" rx=".5"/></svg></div>
+      <div class="appbar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Transfer</div>
+      <div class="ok"><span class="coche"></span>Transfer accepted</div>
+      <div class="montant"><small>Amount</small>$1,250.00</div>
+      <dl class="lignes"><div><dt>To</dt><dd>•••• 4821</dd></div><div><dt>Confirmation code</dt><dd>7Q4-K92</dd></div><div><dt>Balance</dt><dd>$3,418.72</dd></div><div><dt>Date</dt><dd>Today</dd></div></dl>
+      <p class="note">To cancel, contact your branch before 4 p.m.</p>
+      <span class="terminer">Done</span>
       <div class="band"><span class="bubble"></span></div>
     </div>
   </div>

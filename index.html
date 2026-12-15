@@ -28,7 +28,7 @@
 <link rel="alternate" hreflang="fr-CA" href="https://paravent.ca/">
 <link rel="alternate" hreflang="en-CA" href="https://paravent.ca/home.html">
 <link rel="alternate" hreflang="x-default" href="https://paravent.ca/home.html">
-<link rel="stylesheet" href="site.css?v=2">
+<link rel="stylesheet" href="site.css?v=3">
 <!-- Fiche lue par les moteurs de recherche (données, aucun code exécuté). -->
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Paravent","url":"https://paravent.ca/","inLanguage":"fr-CA"},{"@type":"MobileApplication","name":"Paravent","operatingSystem":"Android 8.0+","applicationCategory":"UtilitiesApplication","description":"Filtre de confidentialité gratuit pour Android : un voile sombre cache ton écran aux regards, sauf la zone que tu lis. Sans pub, sans compte, sans Internet.","url":"https://paravent.ca/","installUrl":"https://play.google.com/store/apps/details?id=ca.paravent.app","image":"https://paravent.ca/images/partage-fr.png","screenshot":"https://paravent.ca/images/fr/02-bulle_bande.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}}]}</script>
 </head>
@@ -50,13 +50,15 @@
     <p class="intro">Dans le métro, au café, en file d'attente : ton voisin n'a pas à lire tes messages. Paravent, un filtre de confidentialité pour Android, pose un voile sombre sur ton écran. Seule une petite zone reste claire : celle que tu lis.</p>
   </div>
 
-  <div class="phone" role="img" aria-label="Exemple : un voile sombre couvre une page, seules deux lignes restent lisibles, juste au-dessus de la bulle de Paravent, et la zone claire descend au fil de la lecture.">
+  <div class="phone" role="img" aria-label="Exemple : un voile sombre couvre une confirmation de virement. Seul le montant reste lisible, juste au-dessus de la bulle de Paravent, puis la zone claire passe au code et au solde.">
     <div class="screen" aria-hidden="true">
-      <b>Confirmation de virement</b>
-      <p>Bonjour Alex, ton virement de 1&nbsp;250,00&nbsp;$ vers le compte se terminant par 4821 a été accepté.</p>
-      <p>Code de confirmation : 7Q4-K92. Garde ce code jusqu'à la fin du mois.</p>
-      <p>Solde disponible après l'opération : 3&nbsp;418,72&nbsp;$. Pour annuler, communique avec ta succursale avant 16&nbsp;h.</p>
-      <p>Ta prochaine relève sera disponible le 1er décembre. Merci de faire affaire avec nous.</p>
+      <div class="sb"><span>9:41</span><svg viewBox="0 0 46 12"><path d="M1 11h2V8H1zm4 0h2V6H5zm4 0h2V3H9zm4 0h2V1h-2z"/><path d="M24 11.2l-2.1-2.4a3 3 0 0 1 4.2 0zM19.6 6.7a6.2 6.2 0 0 1 8.8 0l-1.3 1.4a4.4 4.4 0 0 0-6.2 0zm-2.2-2.4a9.4 9.4 0 0 1 13.2 0l-1.3 1.4a7.6 7.6 0 0 0-10.6 0z"/><rect x="34" y="2" width="10" height="8" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="35.6" y="3.6" width="6" height="4.8" rx=".8"/><rect x="44.6" y="4.6" width="1.2" height="2.8" rx=".5"/></svg></div>
+      <div class="appbar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Virement</div>
+      <div class="ok"><span class="coche"></span>Virement accepté</div>
+      <div class="montant"><small>Montant</small>1 250,00 $</div>
+      <dl class="lignes"><div><dt>Vers</dt><dd>•••• 4821</dd></div><div><dt>Code de confirmation</dt><dd>7Q4-K92</dd></div><div><dt>Solde</dt><dd>3 418,72 $</dd></div><div><dt>Date</dt><dd>Aujourd'hui</dd></div></dl>
+      <p class="note">Pour annuler, communique avec ta succursale avant 16 h.</p>
+      <span class="terminer">Terminé</span>
       <div class="band"><span class="bubble"></span></div>
     </div>
   </div>
