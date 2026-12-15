@@ -284,6 +284,7 @@ h1 {
 /* ---------- Démonstration : un voile qui descend sur une page fictive ---------- */
 
 .phone {
+  position: relative;
   width: min(19rem, 100%);
   margin: 0 auto;
   padding: 0.6rem;
@@ -348,14 +349,15 @@ h1 {
    après l'ouverture, quand la démo est à l'écran. Sans script ou en mouvement réduit, la bande
    reste immobile. Montant, puis code, puis solde : un renseignement entier à la fois. */
 .lire .band { animation: read 5s ease-in-out 1; }
-/* Liseré noir, par-dessus le voile, de la couleur du contour du téléphone : dans les coins arrondis,
-   le navigateur laisse sinon passer un pixel du fond blanc de l'écran (ligne blanche). */
-.screen::after {
+/* Liseré noir à cheval sur le bord de l'écran, de la couleur du contour du téléphone, posé sur le
+   téléphone (pas dans l'écran, qui le couperait) : dans les coins arrondis, le navigateur laisse
+   sinon passer un pixel du fond blanc de l'écran (fin trait pâle). */
+.phone::after {
   content: "";
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 1.5px var(--black);
+  inset: calc(0.6rem - 1px);
+  border: 2px solid var(--black);
+  border-radius: calc(1.85rem + 1px);
   pointer-events: none;
 }
 
