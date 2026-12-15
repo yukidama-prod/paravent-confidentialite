@@ -32,6 +32,9 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* Pas de rectangle de Chrome au toucher : il ignore les coins arrondis. Le doigt posé (:active)
+     donne le même retour que la souris (:hover), à la forme de chaque bouton. */
+  -webkit-tap-highlight-color: transparent;
   scroll-behavior: smooth;
   background: var(--black);
 }
@@ -65,7 +68,7 @@ body {
 img { max-width: 100%; height: auto; display: block; }
 
 a { color: var(--sky); text-underline-offset: 0.18em; }
-a:hover { color: var(--white); }
+a:hover, a:active { color: var(--white); }
 
 :focus-visible {
   outline: 3px solid var(--sky);
@@ -226,7 +229,7 @@ h1 {
   text-decoration: none;
 }
 /* Survol : le fond s'éclaircit, le texte reste foncé (la règle générale des liens le passerait en blanc). */
-.btn:hover { background: var(--white); color: var(--navy); }
+.btn:hover, .btn:active { background: var(--white); color: var(--navy); }
 
 /* Fin de l'accueil : redit où installer, juste avant le pied de page. */
 .fin { margin-top: 2.5rem; max-width: 46rem; }
@@ -382,7 +385,7 @@ h1 {
   font-weight: 600;
 }
 /* Survol : le contour des boutons arrondis s'allume (sommaire et langues), comme partout. */
-.sommaire a:hover, .lang:hover { border-color: var(--sky); }
+.sommaire a:hover, .lang:hover, .sommaire a:active, .lang:active { border-color: var(--sky); }
 
 section { padding-top: 4.5rem; scroll-margin-top: 1rem; }
 
@@ -532,7 +535,7 @@ h3 { font-size: 1.2rem; margin: 0 0 0.5rem; }
   cursor: pointer;
   list-style: none;
 }
-.faq summary:hover { color: var(--sky); } /* La question réagit au survol, comme un lien. */
+.faq summary:hover, .faq summary:active { color: var(--sky); } /* La question réagit au survol, comme un lien. */
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after {
   content: "+";
