@@ -231,6 +231,8 @@ h1 {
 /* Fin de l'accueil : redit où installer, juste avant le pied de page. */
 .fin { margin-top: 2.5rem; max-width: 46rem; }
 .fin p { margin: 0; }
+/* Juste sous les prix : le même bouton, au moment où l'on décide, sans remonter ni descendre. */
+.apres-prix { margin: 0.75rem 0 0; }
 .dot {
   flex: none;
   width: 0.7rem;
